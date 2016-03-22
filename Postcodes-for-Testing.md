@@ -12,4 +12,5 @@
 * TF1 1LZ - Uses district -> station lookup. Should show a polling station.
 * S1 2HH - Sheffield: 2 stations serving the same district - we don't know which applies to any particular postcode. Should say "we don't know". As of `3c3026e` this works by coincidence rather than design. Fixed in `d000a2e`.
 * GU1 4JB - In a district which maps to a polling station that doesn't exist (Guildford D3). Should say "we don't know". As of `3c3026e` this works by coincidence rather than design. `00491da` fixes this.
+* CF42 5HD - RCT: Postcode which maps to a polling station which we don't have a grid reference for. Should show address only - no directions or map.
 
