@@ -1,0 +1,13 @@
+A great first pull request for a new contributor is to write an import script to pull data into the project.
+
+The best way to learn about the codebase is probably to use the existing import scripts as examples and 'take it apart and see how it works'. Fortunately there are lots of examples! :) However, here are some pointers to get you started:
+
+* Import scripts are django management commands.
+* Import scripts extend one of a number of base classes defined in [base_importers](https://github.com/DemocracyClub/UK-Polling-Stations/blob/master/polling_stations/apps/data_collection/base_importers.py). These define functions for tidying up data and working with data in various formats. For a stations/districts importer your import script will need to implement the abstract methods `station_record_to_dict(self, record)` and `district_record_to_dict(self, record)`.
+* We tag each import script with an array of [election ids](https://democracyclub.org.uk/projects/election-ids/) describing the election(s) this data relates to. This helps us to batch-import them.
+* Polling stations and districts are should be linked by an id/code. This mapping can be in either direction. i.e: 'this polling station serves this district' or 'this polling district is served by this station'. Sometimes the data allows you to go either way. Sometimes the 'shape' of the data dictates that the mapping must go one way or the other. Once the data is imported, the website's `data_finder` app uses the logic in [PollingStationManager](https://github.com/DemocracyClub/UK-Polling-Stations/tree/ff5d0a5a13d6ce9103da93c0f74745aa3c5245b7/polling_stations/apps/pollingstations/models.py#L36) to work out a user's polling station based on their location.
+* After you've run an import script, it will produce a summary report which you can use to validate the data and spot potential problems.
+* You can also use the --verbosity switch on your import scripts to spit out some debug info which might be helpful.
+* Unfortunately, importing the data is sometimes not straightforward. There are various special cases that we sometimes have to deal with. These are documented in the comments in [import_polling_stations](https://github.com/DemocracyClub/UK-Polling-Stations/tree/ff5d0a5a13d6ce9103da93c0f74745aa3c5245b7/polling_stations/apps/data_collection/base_importers.py#L226) and [import_polling_districts](https://github.com/DemocracyClub/UK-Polling-Stations/tree/ff5d0a5a13d6ce9103da93c0f74745aa3c5245b7/polling_stations/apps/data_collection/base_importers.py#L348)
+* Once you're done, submit a pull request and we'll review and merge or provide feedback.
+* After we've merged it, feel the warm and fuzzies: You just made democracy work better for everyone!
