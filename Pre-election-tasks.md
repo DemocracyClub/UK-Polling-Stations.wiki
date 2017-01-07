@@ -1,6 +1,11 @@
-* Add deadline for registering to vote to "You need to be registered in order to vote" card
-* Add date of polling day to "You don't need your poll card to vote"
-* Add election-specific keywords/info to site meta-data
-* Re-run any import scripts which fetch data from APIs/consistent URLs
-* Import latest AddressBase release on prod server
-* Remove 'archived site' notice (x3)
+## Data
+1. Import latest AddressBase release on prod server
+2. Run scraper to update council contact info
+3. Delete all the old/obsolete data from the previous election(s)
+4. Import all the data for the current/upcoming election(s)
+
+## Website
+1. Add deadline for registering to vote to "You need to be registered in order to vote" card
+2. Add date of polling day to "You don't need your poll card to vote" card
+3. Add election-specific keywords/info to site meta-data
+4. Remove 'archived site' notice (x3)
