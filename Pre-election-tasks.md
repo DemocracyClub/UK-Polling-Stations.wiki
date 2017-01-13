@@ -3,6 +3,7 @@
 2. Run scraper to update council contact info
 3. Delete all the old/obsolete data from the previous election(s)
 4. Import all the data for the current/upcoming election(s)
+
     `python manage.py import -r -e 'local.[a-z]+.2017-05-04'`
 
 ## Website
