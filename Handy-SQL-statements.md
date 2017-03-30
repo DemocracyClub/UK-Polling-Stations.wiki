@@ -33,4 +33,10 @@ SELECT * FROM pollingstations_pollingstation ps
 JOIN pollingstations_pollingdistrict pd
 ON ST_Contains(pd.area, ps.location)
 WHERE pd.council_id='X01000000' AND ps.council_id='X01000000';
+
+SELECT DISTINCT(postcode), COUNT(DISTINCT(polling_station_id))
+FROM pollingstations_residentialaddress
+WHERE council_id='X01000000'
+GROUP BY postcode
+HAVING COUNT(DISTINCT(polling_station_id))>1;
 ```
