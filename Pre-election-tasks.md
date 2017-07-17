@@ -1,14 +1,15 @@
 ## Data
-1. Import latest AddressBase release on prod server
-2. Run scraper to update council contact info
+1. Review `misc_fixes` from the last election. Most of them should probably be cleared. Do any of them require follow-up?
+2. Import latest AddressBase release on prod server
+3. Run scraper to update council contact info
 
     `python manage.py import_councils`
 
-3. Delete all the old/obsolete data from the previous election(s)
+4. Delete all the old/obsolete data from the previous election(s)
 
     `python manage.py teardown`
 
-4. Import all the data for the current/upcoming election(s)
+5. Import all the data for the current/upcoming election(s)
 
     `python manage.py import -r -e 'local.[a-z]+.2017-05-04'`
 
