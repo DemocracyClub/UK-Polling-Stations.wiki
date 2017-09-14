@@ -10,3 +10,11 @@
 1. Add deadline for registering to vote to "You need to be registered in order to vote" card
 2. Add date of polling day to "You don't need your poll card to vote" card
 3. Add election-specific keywords/info to site meta-data
+
+## Scale up Infrastructure
+
+When there isn't a scheduled election happening, we run our servers on burstable instances (`t2.size`) to save on hosting costs. In the run-up to a scheduled election, we need to scale up:
+
+1. RDS logger instance should live on a `m3.large` for a major election (e.g: general election, national referendum, etc). It can probably get away with being on a `m3.medium` for smaller elections (local councils, PCCs, etc) but scaling RDS up/down requires downtime so be conservative and plan ahead.
+2. Elasticache Redis instance can probably continue to live on a single burstable instance even when there is a major election happening as long as it is only tracking API usage to enforce rate limits. This is untested so monitor it. Also if the usage pattern for Redis changes, review this. It may be applicable to move it to a more powerful instance or a replicated setup.
+3. Nodes in the front-end cluster should be deployed to `m3.medium` instances in the period leading up to an election. This is configured in the deploy repo: https://github.com/DemocracyClub/polling_deploy/commit/e8ba2a54652acbf209d94060a9449c13483e8692
