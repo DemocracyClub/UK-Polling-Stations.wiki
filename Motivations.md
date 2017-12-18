@@ -11,3 +11,4 @@
 * Certain classes of error become much easier to detect (e.g: polling district doesn't quite clip to local auth boundary)
 * Gets you towards a case where the user journey can be "start typing your address..."
 * If the council supplies an ambiguous address but it has a UPRN attached, we can discard less ambiguous data and achieve better coverage rates
+* We could query EE by point to avoid 'fuzzy edges'
