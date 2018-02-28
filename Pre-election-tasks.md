@@ -3,7 +3,7 @@
     * Most of them should probably be cleared.
     * Do any of them require follow-up?
     * Add this back in https://github.com/DemocracyClub/polling_deploy/commit/58eac0ae80a3bd5ffd8c337ef452470fea1784ea
-2. Import latest AddressBase/ONSAD releases
+2. Import latest AddressBase/ONSUD/ONSPD releases
 3. Ensure election regex is correct: https://github.com/DemocracyClub/polling_deploy/blob/c86e880d99f68b2836744c8ebd4d34b985543cd2/packer-vars.json#L4
 
 ## Website
@@ -18,3 +18,4 @@ When there isn't a scheduled election happening, we run our servers on burstable
 1. RDS logger instance should live on a `m3.large` for a major election (e.g: general election, national referendum, etc). It can probably get away with being on a `m3.medium` for smaller elections (local councils, PCCs, etc) but scaling RDS up/down requires downtime so be conservative and plan ahead.
 2. Elasticache Redis instance can probably continue to live on a single burstable instance even when there is a major election happening as long as it is only tracking API usage to enforce rate limits. This is untested so monitor it. Also if the usage pattern for Redis changes, review this. It may be applicable to move it to a more powerful instance or a replicated setup.
 3. Nodes in the front-end cluster should be deployed to `m3.medium` instances in the period leading up to an election. This is configured in the deploy repo: https://github.com/DemocracyClub/polling_deploy/commit/e8ba2a54652acbf209d94060a9449c13483e8692
+4. In the "off-season" we query EveryElection directly for election info. When there is a major scheduled election, each instance hosts its own local mirror - switch over to use the mirrors so that EveryElection doesn't choke out under traffic.
