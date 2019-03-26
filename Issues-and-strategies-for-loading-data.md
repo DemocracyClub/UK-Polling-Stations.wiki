@@ -12,10 +12,10 @@ Warning|Issue|Strategy|
 |----|---|
 |I want to identify a single address|`if record.property_urn.strip().lstrip("0") == "<urn from csv>": <do stuff>` |
 |I want all addresses with more than one postcode|`if record.post_code in ["<postcode1>", "<postcode2>", etc]: <do stuff>` NB postcodes should be as they appear in csv. Someties you will need to use a different field.|
-|Revert Polling Station to postcode georeferencing when grid ref is wrong   <td rowspan="2"> ```if record.polling_place_id in [<id1>,<id2>]:
+|Revert Polling Station to postcode georeferencing when grid ref is wrong   <td rowspan="3"> ```if record.polling_place_id in [id1,id2]:
     record = record._replace(polling_place_easting="0")
     record = record._replace(polling_place_northing="0")```</td>
-||
-||
-|||
+|-|
+|-|
+|-|-|
 
