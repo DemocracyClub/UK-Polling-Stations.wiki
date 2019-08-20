@@ -128,24 +128,14 @@ REFRESH MATERIALIZED VIEW pollingstations_lines_view;
 Residential Address records with duplicate UPRN
 
 ```sql
-WITH duplicates AS (
-    SELECT uprn,
-    count(uprn)
-FROM
-    public.pollingstations_residentialaddress
-WHERE
-    uprn != ''
-GROUP BY
-    uprn
-HAVING
-    count(uprn) > 1) SELECT
-    ra.*,
-    d.count
-FROM
-    pollingstations_residentialaddress ra,
-    duplicates d
-WHERE
-    ra.uprn = d.uprn
-ORDER BY
-    ra.uprn;
+WITH duplicates AS
+  (SELECT uprn, count(uprn)
+   FROM public.pollingstations_residentialaddress
+   WHERE uprn != ''
+   GROUP BY uprn
+   HAVING count(uprn) > 1)
+SELECT ra.*, d.count
+FROM pollingstations_residentialaddress ra, duplicates d
+WHERE ra.uprn = d.uprn
+ORDER BY ra.uprn;
 ```
