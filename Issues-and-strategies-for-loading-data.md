@@ -4,7 +4,7 @@ This is intended to be a reference for how to deal with some of the issues that 
 Warning|Issue|Strategy|
 |------|-----|--------|
 ||Postcodes for polling stations are in different columns|use <baseclass>InconsistentPostcodesImporter instead.|
-|`WARNING: Discarding record:<record> Postcode centroid is outside target local authority:<LA>`| Address discarded due to postcode centroid falling outside of LA.|If the postcode doesn't match up with the address, check addressbase for a postcode, you can use this if it appears to be correct. If we don't have a correction, ignore.|
+|`WARNING: Discarding record:<record> Postcode centroid is outside target local authority:<LA>`| Address discarded due to postcode centroid falling outside of LA.|By default we suppress this error if the postcode is in the blacklist so this generally indicates an issue. Usually the postcode doesn't match up with the address. Check addressbase for a correction if we have a UPRN. If we don't have a correction from addressbase, ignore.|
 ||Python Unicode error| Try adding `csv_encoding = "windows-1252"` to file|
 
 ## Scripting
