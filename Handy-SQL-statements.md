@@ -103,3 +103,25 @@ WHERE
   AND ra.council_id='X01000001'
 ORDER BY ST_DISTANCE(ra.location::geography, ps.location::geography) DESC;
 ```
+
+Materialized view showing line between every address and assigned station (using doorstep gridref if held)
+
+```
+CREATE MATERIALIZED VIEW pollingstations_lines_view AS
+SELECT ra.id,
+       ps.internal_council_id,
+       ra.address,
+       ra.postcode,
+       st_makeline(ps.location, ra.location) AS geom
+FROM pollingstations_pollingstation ps,
+     pollingstations_residentialaddress ra
+WHERE ps.council_id=ra.council_id
+  AND ra.polling_station_id=ps.internal_council_id
+  AND ra.council_id='X01000001';
+```
+
+Refresh:
+
+```sql
+REFRESH MATERIALIZED VIEW pollingstations_lines_view;
+```
