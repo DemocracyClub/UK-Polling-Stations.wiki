@@ -97,8 +97,7 @@ SELECT
 FROM pollingstations_residentialaddress ra
 JOIN pollingstations_pollingstation ps ON ps.council_id=ra.council_id
 AND ra.polling_station_id=ps.internal_council_id
-WHERE
-  AND ra.uprn!=''
+WHERE ra.uprn!=''
   AND ps.location IS NOT NULL
   AND ra.council_id='X01000001'
 ORDER BY ST_DISTANCE(ra.location::geography, ps.location::geography) DESC;
@@ -124,4 +123,29 @@ Refresh:
 
 ```sql
 REFRESH MATERIALIZED VIEW pollingstations_lines_view;
+```
+
+Residential Address records with duplicate UPRN
+
+```sql
+WITH duplicates AS (
+    SELECT uprn,
+    count(uprn)
+FROM
+    public.pollingstations_residentialaddress
+WHERE
+    uprn != ''
+GROUP BY
+    uprn
+HAVING
+    count(uprn) > 1) SELECT
+    ra.*,
+    d.count
+FROM
+    pollingstations_residentialaddress ra,
+    duplicates d
+WHERE
+    ra.uprn = d.uprn
+ORDER BY
+    ra.uprn;
 ```
