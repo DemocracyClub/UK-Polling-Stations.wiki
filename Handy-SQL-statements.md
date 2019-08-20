@@ -106,7 +106,7 @@ ORDER BY ST_DISTANCE(ra.location::geography, ps.location::geography) DESC;
 
 Materialized view showing line between every address and assigned station (using doorstep gridref if held)
 
-```
+```sql
 CREATE MATERIALIZED VIEW pollingstations_lines_view AS
 SELECT ra.id,
        ps.internal_council_id,
