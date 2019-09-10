@@ -8,3 +8,4 @@
   * [Handy shell commands](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Handy-shell-commands)
   * [Handy Python snippets](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Handy-Python-snippets)
   * [Issues and strategies for loading data](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Issues-and-strategies-for-loading-data)
+  * [Parliamentary Elections](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Parliamentary-elections)
