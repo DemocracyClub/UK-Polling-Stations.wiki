@@ -139,3 +139,17 @@ FROM pollingstations_residentialaddress ra, duplicates d
 WHERE ra.uprn = d.uprn
 ORDER BY ra.uprn;
 ```
+
+Order postcodes by largest spread between points:
+
+```sql
+SELECT
+   ra1.postcode,
+   MAX(ROUND((ST_DISTANCE(ra1.location::geography, ra2.location::geography)/1000)::numeric, 2)) AS distance
+FROM pollingstations_residentialaddress ra1
+JOIN pollingstations_residentialaddress ra2
+ON ra1.postcode = ra2.postcode
+AND ra1.id < ra2.id
+GROUP BY ra1.postcode
+ORDER BY distance DESC;
+```
