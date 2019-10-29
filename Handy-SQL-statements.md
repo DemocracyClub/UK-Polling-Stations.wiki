@@ -150,6 +150,7 @@ FROM pollingstations_residentialaddress ra1
 JOIN pollingstations_residentialaddress ra2
 ON ra1.postcode = ra2.postcode
 AND ra1.id < ra2.id
+WHERE ra1.council_id='X01000001'
 GROUP BY ra1.postcode
 ORDER BY distance DESC;
 ```
