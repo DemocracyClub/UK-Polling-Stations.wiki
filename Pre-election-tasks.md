@@ -5,6 +5,7 @@
     * Add this back in https://github.com/DemocracyClub/polling_deploy/commit/58eac0ae80a3bd5ffd8c337ef452470fea1784ea
 2. Import latest AddressBase/ONSUD/ONSPD releases
 3. Ensure election regex is correct: https://github.com/DemocracyClub/polling_deploy/blob/c86e880d99f68b2836744c8ebd4d34b985543cd2/packer-vars.json#L4
+4. Set `NEXT_CHARISMATIC_ELECTION_DATE` https://github.com/DemocracyClub/polling_deploy/blob/cc5fe609209121fc71cf972f2c7cb5975983de24/webapp_settings/production.py#L66
 
 ## Website
 1. Add deadline for registering to vote to "You need to be registered in order to vote" card
