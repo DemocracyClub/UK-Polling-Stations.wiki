@@ -58,7 +58,7 @@ Order addresses by ONSPD postcode centroid --> station location distance
 
 ```sql
 SELECT
-  round((ST_DISTANCE(onspd.location::geography, ps.location::geography)/1000)::numeric, 2) AS distance,
+  round((ST_DISTANCE(ST_TRANSFORM(onspd.location, 27700), ST_TRANSFORM(ps.location, 27700))/1000)::numeric, 2) AS distance_km,
   ra.id,
   ra.address,
   ra.postcode,
