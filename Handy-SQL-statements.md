@@ -145,7 +145,7 @@ Order postcodes by largest spread between points:
 ```sql
 SELECT
    ra1.postcode,
-   MAX(ROUND((ST_DISTANCE(ra1.location::geography, ra2.location::geography)/1000)::numeric, 2)) AS distance
+   MAX(round((ST_DISTANCE(ST_TRANSFORM(ra1.location, 27700), ST_TRANSFORM(ra2.location, 27700))/1000)::numeric, 2)) AS distance_km
 FROM pollingstations_residentialaddress ra1
 JOIN pollingstations_residentialaddress ra2
 ON ra1.postcode = ra2.postcode
