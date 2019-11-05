@@ -79,7 +79,7 @@ AND ra.polling_station_id=ps.internal_council_id
 WHERE onspd.doterm=''
   AND ps.location IS NOT NULL
   AND ra.council_id='X01000001'
-ORDER BY ST_DISTANCE(onspd.location::geography, ps.location::geography) DESC;
+ORDER BY ST_DISTANCE(ST_TRANSFORM(onspd.location, 27700), ST_TRANSFORM(ps.location, 27700)) DESC;
 ```
 
 Order addresses by doorstep gridref (if held) --> station location distance
@@ -100,7 +100,7 @@ AND ra.polling_station_id=ps.internal_council_id
 WHERE ra.uprn!=''
   AND ps.location IS NOT NULL
   AND ra.council_id='X01000001'
-ORDER BY ST_DISTANCE(ra.location::geography, ps.location::geography) DESC;
+ORDER BY ST_DISTANCE(ST_TRANSFORM(ra.location, 27700), ST_TRANSFORM(ps.location, 27700)) DESC;
 ```
 
 Materialized view showing line between every address and assigned station (using doorstep gridref if held)
