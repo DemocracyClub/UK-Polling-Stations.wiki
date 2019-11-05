@@ -87,7 +87,7 @@ Order addresses by doorstep gridref (if held) --> station location distance
 
 ```sql
 SELECT
-  round(ST_DISTANCE(ra.location::geography, ps.location::geography)/1000)::numeric, 2) AS distance,
+  round((ST_DISTANCE(ST_TRANSFORM(ra.location, 27700), ST_TRANSFORM(ps.location, 27700))/1000)::numeric, 2) AS distance_km,
   ra.*,
   ps.internal_council_id,
   ps.postcode,
