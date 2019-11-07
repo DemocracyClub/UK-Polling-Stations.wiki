@@ -154,3 +154,16 @@ WHERE ra1.council_id='X01000001'
 GROUP BY ra1.postcode
 ORDER BY distance DESC;
 ```
+
+Get an Easting and Northing from Addressbase
+
+```sql
+SELECT  
+    round(st_x(st_transform("location", 27700))::NUMERIC, 0) as Easting,
+    round(st_Y(st_transform("location", 27700))::NUMERIC, 0) as Northing,
+    uprn, address, postcode
+FROM public.addressbase_address
+--where uprn = '100000111111';
+--where postcode = 'AB12CD'
+where address like '%someplace%';
+```
