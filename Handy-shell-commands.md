@@ -33,3 +33,10 @@ This will open lots of windows if you have lots of suggestions...
 ```sh
 psql -d polling_stations -U dc -c 'REFRESH MATERIALIZED VIEW pollingstations_resadd_pollsta;'
 ```
+
+**Check whether UPRNs in warnings are already in your script**
+
+Useful when you have commented out a lot of previously checked uprns and want to know if they're still doing anything.
+```sh
+grep -Fnf <(grep -o '"[0-9]*"' warning.txt) polling_stations/apps/data_collection/management/commands/import_name_of_la.py
+```
