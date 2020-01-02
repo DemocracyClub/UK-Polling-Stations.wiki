@@ -40,3 +40,10 @@ Useful when you have commented out a lot of previously checked uprns and want to
 ```sh
 grep -Fnf <(grep -o '"[0-9]*"' warning.txt) polling_stations/apps/data_collection/management/commands/import_name_of_la.py
 ```
+
+**Merge file1.csv with file2.csv**
+
+```
+tail -n +2 file2.csv > f2.csv
+cat file1.csv f2.csv > merged.csv
+```
