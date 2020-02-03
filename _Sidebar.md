@@ -1,6 +1,5 @@
 * [Home](https://github.com/DemocracyClub/UK-Polling-Stations/wiki)
 * [Pre-election tasks](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Pre-election-tasks)
-* [Writing an import script](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Writing-an-import-script)
 * [AddressBase as a canonical base dataset](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/AddressBase-as-a-canonical-base-dataset)
 * Coping Mechanisms
   * [Convert MapInfo to SHP](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Convert-MapInfo-to-SHP)
