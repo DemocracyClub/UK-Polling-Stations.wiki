@@ -10,6 +10,7 @@
   * [Issues and strategies for loading data](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Issues-and-strategies-for-loading-data)
   * [Parliamentary Elections](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Parliamentary-elections)
   * [Convert MapInfo to SHP](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Convert-MapInfo-to-SHP)
+* [Creating API Tokens](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Creating-API-tokens)
 
 Older articles
 
