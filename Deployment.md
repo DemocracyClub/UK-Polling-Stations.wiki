@@ -13,7 +13,7 @@ WhereDoIVote has a number of associated S3 buckets:
 
 ### Production
 
-* `s3://ons-cache` - Copies of data we need from the ONS. We fetch Local Auth boundaries, ONSPD and ONSUD from here when we build a WDIV image.
+* `s3://ons-cache` - Copies of data we need from the ONS. We fetch Local Auth boundaries, ONSPD from here when we build a WDIV image.
 * `s3://pollingstations-assets2` - Production static assets
 * `s3://pollingstations-uploads` - Files uploaded by users are saved here
 * `s3://pollingstations-data` - Known good files are synced here - this is where we pick up data to import
