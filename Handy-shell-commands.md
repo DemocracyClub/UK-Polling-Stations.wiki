@@ -47,3 +47,11 @@ grep -Fnf <(grep -o '"[0-9]*"' warning.txt) polling_stations/apps/data_collectio
 tail -n +2 file2.csv > f2.csv
 cat file1.csv f2.csv > merged.csv
 ```
+
+**Reproject coordinates**
+```
+$ echo -0.1670816 51.1069636 | cs2cs +init=epsg:4326 +to +init=epsg:27700
+528414.82	135782.35 0.00
+$echo 528414.82 135782.35 | cs2cs -I -f "%.6f" +init=epsg:4326 +to +init=epsg:27700
+-0.167082	51.106964 0.000000
+```
