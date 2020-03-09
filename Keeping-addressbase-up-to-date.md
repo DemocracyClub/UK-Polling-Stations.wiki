@@ -36,7 +36,13 @@ This is a two step process where we create a lookup based on a spatial join betw
 
 * Run `$ python manage.py create_blacklist`
 
+# Updating from a new addressbase release.
 
+* Download a new version of addressbase from the Ordnance Survey website.
+* Inside your UK Polling Stations virtual env run `python manage.py clean_addressbase_plus folder/with/addressbase/csvs/". This will create a file called `addressbase_cleaned.csv` in the same folder. 
+* You can now follow the steps above to update your dev copy.
 
+To make this available for building new images:
+* Rename this to something of the form `ABFLGB_CSV_2020-01-22_cleaned.csv` and upload it to s3://pollingstations-packer-assets/addressbase/.
 
 
