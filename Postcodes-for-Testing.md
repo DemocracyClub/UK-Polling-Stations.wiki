@@ -10,4 +10,6 @@
 * NW3 7JR - Uses district -> station lookup. Should show a polling station.
 * EC2R 8AD - relies on polygon lookup instead of district/station codes.
 * CF42 5HD - RCT: Postcode which maps to a polling station which we don't have a grid reference for. Should show address only - no directions or map.
+* ZE2 9PZ - Centroid of addressbase points with this postcode is in the sea.
+
 
