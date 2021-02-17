@@ -1,6 +1,6 @@
 
 ## Draw long lines on top:
-click control draw order in style pain, and enter `$length` in expression editor
+click `control feature rendering order` checkbox, and then click the AZ-> button to the right in style pain, and enter `$length` in expression editor
 
 ![draw order](https://user-images.githubusercontent.com/20044500/108249739-548ed780-714d-11eb-8a85-ab0eeb2fd966.png)
 
