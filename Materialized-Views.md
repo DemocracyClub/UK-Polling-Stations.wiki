@@ -26,6 +26,22 @@ WHERE
     AND ch.lad = ANY(cc.identifiers);
 ```
 ```sql
+CREATE MATERIALIZED VIEW pollingstations_residential_address_view AS
+SELECT
+    a.address,
+	a.postcode,
+	u.lad,
+	u.uprn,
+	u.polling_station_id,
+	a.location
+FROM
+    addressbase_address a
+    JOIN addressbase_uprntocouncil u
+        ON a.uprn = u.uprn
+WHERE
+    u.polling_station_id != '';
+```
+```sql
 CREATE MATERIALIZED VIEW pollingstations_lines_view AS
 SELECT 
     ab.uprn,
