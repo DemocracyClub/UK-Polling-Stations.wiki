@@ -38,8 +38,6 @@ FROM
     addressbase_address a
     JOIN addressbase_uprntocouncil u
 	   ON a.uprn = u.uprn
-	JOIN councils_council c
-	   ON u.lad = ANY(c.identifiers)
 WHERE
     u.polling_station_id != '';
 ```
@@ -54,12 +52,11 @@ FROM
     addressbase_address ab JOIN
     addressbase_uprntocouncil uc
         ON ab.uprn = uc.uprn
-    JOIN councils_council c
-        ON ARRAY[uc.lad] && c.identifiers
---        ON uc.lad = ANY(c.identifiers)
+	JOIN councils_councilgeography cg
+		ON uc.lad = cg.gss
     JOIN pollingstations_pollingstation ps
         ON (ps.internal_council_id = uc.polling_station_id
-            AND ps.council_id = c.council_id)
+            AND ps.council_id = cg.council_id);
 ```
 ```sql
 CREATE MATERIALIZED VIEW councils_geo_view AS
