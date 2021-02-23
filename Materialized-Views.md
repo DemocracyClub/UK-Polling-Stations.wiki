@@ -26,37 +26,22 @@ WHERE
     AND ch.lad = ANY(cc.identifiers);
 ```
 ```sql
-CREATE MATERIALIZED VIEW pollingstations_residential_address_view AS
-SELECT
-    a.address,
-	a.postcode,
-	u.lad,
-	u.uprn,
-	u.polling_station_id,
-	a.location
-FROM
-    addressbase_address a
-    JOIN addressbase_uprntocouncil u
-	   ON a.uprn = u.uprn
-WHERE
-    u.polling_station_id != '';
-```
-```sql
 CREATE MATERIALIZED VIEW pollingstations_lines_view AS
-SELECT ab.uprn,
-       ps.internal_council_id,
-       ab.address,
-       ab.postcode,
-       st_makeline(ps.location, ab.location) AS geom
-FROM
-    addressbase_address ab JOIN
-    addressbase_uprntocouncil uc
+SELECT 
+    ab.uprn,
+    ps.internal_council_id,
+    ab.address,
+    ab.postcode,
+    st_makeline(ps.location, ab.location) AS geom
+FROM 
+    addressbase_address ab
+    JOIN addressbase_uprntocouncil uc
         ON ab.uprn = uc.uprn
-	JOIN councils_councilgeography cg
-		ON uc.lad = cg.gss
+    JOIN councils_councilgeography cg
+        ON uc.lad = cg.gss
     JOIN pollingstations_pollingstation ps
         ON (ps.internal_council_id = uc.polling_station_id
-            AND ps.council_id = cg.council_id);
+        AND ps.council_id = cg.council_id);
 ```
 ```sql
 CREATE MATERIALIZED VIEW councils_geo_view AS
