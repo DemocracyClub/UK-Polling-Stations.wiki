@@ -1,4 +1,7 @@
+### rough_districts_missing_stations_view
+
 ```sql
+DROP MATERIALIZED VIEW IF EXISTS  rough_districts_missing_stations_view;
 CREATE MATERIALIZED VIEW rough_districts_missing_stations_view AS
 WITH concave_hulls as (
     SELECT uprn.polling_station_id,
@@ -15,16 +18,20 @@ WITH concave_hulls as (
 SELECT
     ps.address,
     ps.internal_council_id,
-    ch.geom
+    ST_CollectionExtract(ch.geom,3) as geom
 FROM
     concave_hulls ch
     JOIN pollingstations_pollingstation ps
     ON ch.polling_station_id = ps.internal_council_id
-    JOIN councils_council cc on ps.council_id = cc.council_id
+    JOIN councils_councilgeography cg on ps.council_id = cg.council_id
 WHERE
     NOT st_contains(ch.geom, ps.location)
-    AND ch.lad = ANY(cc.identifiers);
+    AND ch.lad = cg.gss;
 ```
+
+
+### pollingstations_residential_address_view
+
 ```sql
 CREATE MATERIALIZED VIEW pollingstations_residential_address_view AS
 SELECT
@@ -41,6 +48,10 @@ FROM
 WHERE
     u.polling_station_id != '';
 ```
+
+
+### pollingstations_lines_view
+ 
 ```sql
 CREATE MATERIALIZED VIEW pollingstations_lines_view AS
 SELECT 
@@ -59,6 +70,10 @@ FROM
         ON (ps.internal_council_id = uc.polling_station_id
         AND ps.council_id = cg.council_id);
 ```
+
+
+### councils_geo_view
+
 ```sql
 CREATE MATERIALIZED VIEW councils_geo_view AS
 SELECT c.council_id, c.name, cg.gss, cg.geography AS geom
@@ -66,3 +81,36 @@ FROM councils_council c
     JOIN councils_councilgeography cg
     ON c.council_id = cg.council_id
 ```
+
+### rough_districts_with_stations_view
+
+```sql
+DROP MATERIALIZED VIEW IF EXISTS  rough_districts_with_stations_view;
+CREATE MATERIALIZED VIEW rough_districts_with_stations_view as
+WITH concave_hulls as (
+    SELECT uprn.polling_station_id,
+           uprn.lad,
+        ST_ConcaveHull(
+            ST_Collect(
+                aa.location), 0.99) As geom
+    FROM
+        addressbase_uprntocouncil uprn
+        JOIN addressbase_address aa on uprn.uprn = aa.uprn
+    WHERE uprn.polling_station_id != ''
+    GROUP BY uprn.polling_station_id, uprn.lad
+)
+SELECT
+	ROW_NUMBER() OVER() as id,
+    ps.address,
+    ps.internal_council_id,
+    ST_CollectionExtract(st_concavehull(st_collect(ST_Collect(ch.geom), ps.location), 0.99),3) as geom
+FROM
+    concave_hulls ch
+    JOIN pollingstations_pollingstation ps
+    ON ch.polling_station_id = ps.internal_council_id
+    JOIN councils_councilgeography cg on ps.council_id = cg.council_id
+WHERE
+    ch.lad = cg.gss
+group by ps.address, ps.internal_council_id, ps.location;
+```
+
