@@ -13,4 +13,5 @@
 * ZE2 9PZ - Centroid of addressbase points with this postcode is in the sea.
 * TW14 8ND - Split between Hounslow and Hillingdon
 * NP25 3SR - Split between nations 
+* WV14 8TU - Split between three councils
 
