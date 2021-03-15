@@ -1,6 +1,7 @@
 This will open all the links to view the longest postcodes/journeys for a given `council_id` (e.g. `DER`). Only seems to be working with Chrome, requires `selenium`.
 
-`import sys
+```
+import sys
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
@@ -14,4 +15,4 @@ for link in links:
 		 driver.execute_script("window.open('" + link +"')")
 		 driver.switch_to.window(driver.current_window_handle)
 
-`
+```
