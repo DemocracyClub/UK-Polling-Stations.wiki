@@ -1,5 +1,7 @@
 This will open all the links to view the longest postcodes/journeys for a given `council_id` (e.g. `DER`). Only seems to be working with Chrome, requires `selenium`.
 
+N.B.: Recently `webdriver` is unable to control Chrome version 89+. My solution has been to download Chrome version 87 and change the auto update time for Chrome (see below for commands to do this). 
+
 ```
 import sys
 from selenium import webdriver
@@ -15,4 +17,9 @@ for link in links:
 		 driver.execute_script("window.open('" + link +"')")
 		 driver.switch_to.window(driver.current_window_handle)
 
+```
+
+Changing Chrome update time (may only work on OSX):
+```
+ defaults write com.google.Keystone.Agent checkInterval 200000000000000
 ```
