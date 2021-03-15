@@ -1,4 +1,4 @@
-This will open all the links to view the longest postcodes/journeys for a given `council_id` (e.g. `DER`). Only seems to be working with Chrome, requires `selenium`.
+This will open all the links to view the longest postcodes/journeys for a given `council_id` (e.g. `DER`) as a command line argument. Only seems to be working with Chrome, requires `selenium`.
 
 N.B.: Recently `webdriver` is unable to control Chrome version 89+. My solution has been to download Chrome version 87 and change the auto update time for Chrome (see below for commands to do this). 
 
