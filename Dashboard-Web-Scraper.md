@@ -5,7 +5,6 @@ N.B.: Recently `webdriver` is unable to control Chrome version 89+. My solution 
 ```
 import sys
 from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
 
 url = "http://127.0.0.1:8000/dashboard/council/" + sys.argv[1] + "/"
 
