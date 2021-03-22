@@ -36,3 +36,9 @@ mlr --icsv --oxtab join -f 'durham_deduped.csv' -r Property_URN -l Property_URN 
 ```
 
 As long as it's just one or two I've been excepting it. 
+
+Bonus points... check there aren't loads of uprn rounding errors:
+
+```
+mlr --tsv count-distinct -f Property_URN then sort -nr count then head Democracy_Club__06May2021.tsv 
+```
