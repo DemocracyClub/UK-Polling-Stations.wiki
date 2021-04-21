@@ -71,6 +71,7 @@ FROM
     JOIN pollingstations_pollingstation ps
         ON (ps.internal_council_id = uc.polling_station_id
         AND ps.council_id = cg.council_id);
+CREATE UNIQUE INDEX on pollingstations_lines_view(uprn);
 ```
 
 
