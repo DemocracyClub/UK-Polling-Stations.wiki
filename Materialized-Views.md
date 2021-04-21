@@ -47,6 +47,8 @@ FROM
         ON a.uprn = u.uprn
 WHERE
     u.polling_station_id != '';
+
+CREATE UNIQUE INDEX on pollingstations_residential_address_view(uprn);
 ```
 
 
