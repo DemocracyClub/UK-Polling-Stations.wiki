@@ -53,8 +53,20 @@ def update_categories(categories, symbol, fid):
     category = QgsRendererCategory(fid, symbol, str(fid))
     categories.append(category)
 
+def order_layer_by_length(renderer):
+    renderer.setOrderByEnabled(True)
+    renderer.setOrderBy(
+        QgsFeatureRequest.OrderBy(
+            [QgsFeatureRequest.OrderByClause("$length")]
+        )
+    )
+    return renderer
+    
+
 def apply_categories_render_to_layer(layer, categories, field):
     renderer = QgsCategorizedSymbolRenderer(field, categories)
+    if layer.name() == 'pollingstations_lines_view':
+        renderer = order_layer_by_length(renderer)
     if renderer is not None:
         layer.setRenderer(renderer)
     layer.triggerRepaint()
@@ -94,4 +106,6 @@ apply_categories_render_to_layer(
 apply_categories_render_to_layer(
     stations, station_categories, 'internal_council_id'
 )
+
+
 ```
