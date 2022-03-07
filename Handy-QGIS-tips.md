@@ -70,6 +70,7 @@ def apply_categories_render_to_layer(layer, categories, field):
     if renderer is not None:
         layer.setRenderer(renderer)
     layer.triggerRepaint()
+    layer.reload()
 
 addresses = QgsProject.instance().mapLayersByName(
     'pollingstations_residential_address_view')[0]
@@ -107,5 +108,6 @@ apply_categories_render_to_layer(
     stations, station_categories, 'internal_council_id'
 )
 
-
+iface.setActiveLayer(lines)
+iface.zoomToActiveLayer()
 ```
