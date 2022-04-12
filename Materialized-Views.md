@@ -18,6 +18,7 @@ WITH concave_hulls as (
 SELECT
     ps.address,
     ps.internal_council_id,
+    ps.council_id,
     ST_CollectionExtract(ch.geom,3) as geom
 FROM
     concave_hulls ch
@@ -27,6 +28,7 @@ FROM
 WHERE
     NOT st_contains(ch.geom, ps.location)
     AND ch.lad = cg.gss;
+CREATE UNIQUE INDEX on rough_districts_missing_stations_view(council_id, internal_council_id);
 ```
 
 
