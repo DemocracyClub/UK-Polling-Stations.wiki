@@ -43,3 +43,35 @@ AND created<='2019-05-23 21:00:00';
 ```
 
 Generally the volume of feedback is sufficiently low that we can deal with this in a spreadsheet.
+
+
+## Athena logging
+
+Athena logging needs a table of postcodes -> local authorities. We get this from EE, and it is election date and ONSPD specific, so name the file accordingly.
+
+```sql
+WITH org_geoms AS (SELECT oo.id AS org_id,
+                          (SELECT og.gss
+                           FROM organisations_organisationgeography og
+                           WHERE og.organisation_id = oo.id
+                           ORDER BY og.start_date DESC
+                           LIMIT 1) AS gss,
+                          (SELECT og.geography
+                           FROM organisations_organisationgeography og
+                           WHERE og.organisation_id = oo.id
+                           ORDER BY og.start_date DESC
+                           LIMIT 1) AS geom
+                   FROM organisations_organisation oo)
+SELECT onspd.pcds,
+       oo.official_identifier,
+       oo.common_name,
+       onspd.nuts,
+       oo.organisation_type,
+       oo.organisation_subtype,
+       org_geoms.gss
+FROM organisations_organisation oo
+         JOIN org_geoms ON oo.id = org_geoms.org_id
+         JOIN uk_geo_utils_onspd onspd ON ST_WITHIN(onspd.location, org_geoms.geom)
+WHERE oo.organisation_type = 'local-authority'
+  AND (oo.end_date IS NULL OR oo.end_date > '2022-05-05'::date)
+```
