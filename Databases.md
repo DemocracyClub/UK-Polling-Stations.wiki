@@ -20,3 +20,30 @@ Database router config is stored in: [polling_stations/db_routers.py](https://gi
 * File Uploads
 
 We also published a [blog post](https://democracyclub.org.uk/blog/2017/06/23/under-the-hood-of-where-do-i-vote/) about this in 2017 which is a little old but mostly still true.
+
+
+## RDS updates 
+### Upgrade PostGIS 
+
+This needs to be done for every DB that has the PostGIS extension enabled.
+
+Log into the DB (see [[RDS#Connect to an RDS instance]])
+
+```sql
+# Get the version
+=> select * from pg_available_extensions where name like '%postgis%';
+
+# Discover what update paths exist
+=> SELECT * FROM pg_extension_update_paths('postgis') WHERE source='2.3.7' AND target NOT LIKE '%next%' AND source<target AND path LIKE '%--%';
+
+# Update to the most recent
+=> alter extension postgis update to '3.1.5';
+=> select postgis_extensions_upgrade();
+
+# Check
+select * from pg_available_extensions where name like '%postgis%';
+```
+
+You can then check what version of Postgres you can bump to from the [PostGIS compatibility matrix](https://trac.osgeo.org/postgis/wiki/UsersWikiPostgreSQLPostGIS).
+
+Go to RDS console and modify the engine to the version you want. 
