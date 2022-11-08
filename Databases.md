@@ -27,7 +27,14 @@ We also published a [blog post](https://democracyclub.org.uk/blog/2017/06/23/und
 
 This needs to be done for every DB that has the PostGIS extension enabled.
 
-Log into the DB (see [[RDS#Connect to an RDS instance]])
+Log into the DB
+
+`psql postgresql://<USER>@<ENDPOINT>:5432/<DBNAME>`
+
+eg: `will@laptop:~$ psql postgresql://polling_stations@wdivcluster.f00b4rb42.eu-west-2.rds.amazonaws.com:5432/logger_staging`
+
+
+Then
 
 ```sql
 # Get the version
