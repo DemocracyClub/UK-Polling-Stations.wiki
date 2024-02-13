@@ -87,7 +87,7 @@ line_categories = []
 station_categories = []
     
 for station_id in station_ids:
-    colour = '%d, %d, %d' % (randrange(0, 256), randrange(0, 256), randrange(0, 256))
+    colour = '%d, %d, %d' % (randrange(30, 256), randrange(30, 256), randrange(30, 256))
 
     address_symbol = set_address_symbol(colour)
     line_symbol = set_line_symbol(colour)
