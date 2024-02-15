@@ -8,13 +8,16 @@ Check the csv and get it's length:
 
 ```shell
 $ mlr --csv check Democracy_Club__06May2021.CSV && wc -l Democracy_Club__06May2021.CSV
+```
+```
 691117 Democracy_Club__06May2021.CSV
 ```
 
 Look at how it's broken down 
 ```shell
 mlr --itsv --opprint --barred count-distinct -f ElectionType Democracy_Club__06May2021.CSV
-
+```
+```
 +-------------------------------+--------+
 | ElectionType                  | count  |
 +-------------------------------+--------+
