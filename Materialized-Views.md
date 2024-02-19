@@ -1,37 +1,3 @@
-### rough_districts_missing_stations_view
-
-```sql
-DROP MATERIALIZED VIEW IF EXISTS  rough_districts_missing_stations_view;
-CREATE MATERIALIZED VIEW rough_districts_missing_stations_view AS
-WITH concave_hulls as (
-    SELECT uprn.polling_station_id,
-           uprn.lad,
-        ST_ConcaveHull(
-            ST_Collect(
-                aa.location), 0.99) As geom
-    FROM
-        addressbase_uprntocouncil uprn
-        JOIN addressbase_address aa on uprn.uprn = aa.uprn
-    WHERE uprn.polling_station_id != ''
-    GROUP BY uprn.polling_station_id, uprn.lad
-)
-SELECT
-    ps.address,
-    ps.internal_council_id,
-    ps.council_id,
-    ST_CollectionExtract(ch.geom,3) as geom
-FROM
-    concave_hulls ch
-    JOIN pollingstations_pollingstation ps
-    ON ch.polling_station_id = ps.internal_council_id
-    JOIN councils_councilgeography cg on ps.council_id = cg.council_id
-WHERE
-    NOT st_contains(ch.geom, ps.location)
-    AND ch.lad = cg.gss;
-CREATE UNIQUE INDEX on rough_districts_missing_stations_view(council_id, internal_council_id);
-```
-
-
 ### pollingstations_residential_address_view
 
 ```sql
@@ -85,6 +51,38 @@ SELECT c.council_id, c.name, cg.gss, cg.geography AS geom
 FROM councils_council c
     JOIN councils_councilgeography cg
     ON c.council_id = cg.council_id
+```
+### rough_districts_missing_stations_view
+
+```sql
+DROP MATERIALIZED VIEW IF EXISTS  rough_districts_missing_stations_view;
+CREATE MATERIALIZED VIEW rough_districts_missing_stations_view AS
+WITH concave_hulls as (
+    SELECT uprn.polling_station_id,
+           uprn.lad,
+        ST_ConcaveHull(
+            ST_Collect(
+                aa.location), 0.99) As geom
+    FROM
+        addressbase_uprntocouncil uprn
+        JOIN addressbase_address aa on uprn.uprn = aa.uprn
+    WHERE uprn.polling_station_id != ''
+    GROUP BY uprn.polling_station_id, uprn.lad
+)
+SELECT
+    ps.address,
+    ps.internal_council_id,
+    ps.council_id,
+    ST_CollectionExtract(ch.geom,3) as geom
+FROM
+    concave_hulls ch
+    JOIN pollingstations_pollingstation ps
+    ON ch.polling_station_id = ps.internal_council_id
+    JOIN councils_councilgeography cg on ps.council_id = cg.council_id
+WHERE
+    NOT st_contains(ch.geom, ps.location)
+    AND ch.lad = cg.gss;
+CREATE UNIQUE INDEX on rough_districts_missing_stations_view(council_id, internal_council_id);
 ```
 
 ### rough_districts_with_stations_view
