@@ -121,6 +121,11 @@ psql "$CONNECTION" -c "CREATE INDEX uprntocouncil_adv_v_station_idx ON public.ad
 psql "$CONNECTION" -c "CREATE INDEX uprntocouncil_uprn_like_idx ON public.addressbase_uprntocouncil USING btree (uprn varchar_pattern_ops);"
 psql "$CONNECTION" -c "CREATE INDEX uprntocouncil_lad_idx ON public.addressbase_uprntocouncil USING btree (lad);"
 ```
+
+-The script takes ~50minutes to run. So best to do it inside tmux:
+    ```shell
+    tmux new -s db
+    ```
 - Run the script passing the RDS connection string as the first parameter:
     ```shell
     ./copy-db postgresql://user:password@host/db-name
