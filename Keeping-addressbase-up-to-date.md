@@ -148,8 +148,9 @@ psql "$CONNECTION" -c "CREATE INDEX uprntocouncil_lad_idx ON public.addressbase_
     from addressbase.models import Address
     Address.objects.using('principal').count()
     UprnToCouncil.objects.using('principal').count()
-    Address.objects.using('default').count()
-    UprnToCouncil.objects.using('default').count()
+    Address.objects.using('local').count() # This will be 'default' instead of local if you haven't deleted /var/www/polling_stations/home/db_replication_complete
+
+    UprnToCouncil.objects.using('local').count()
     
     for address in Address.objects.using('principal').filter(uprntocouncil__isnull=True):
         council = address.get_council_from_others_in_postcode()
@@ -165,8 +166,8 @@ psql "$CONNECTION" -c "CREATE INDEX uprntocouncil_lad_idx ON public.addressbase_
             address.delete()
     Address.objects.using('principal').count()
     UprnToCouncil.objects.using('principal').count()
-    Address.objects.using('default').count()
-    UprnToCouncil.objects.using('default').count()
+    Address.objects.using('local').count()
+    UprnToCouncil.objects.using('local').count()
     ```
     N.B. The counts are there to check you hit the right DB! 
 
