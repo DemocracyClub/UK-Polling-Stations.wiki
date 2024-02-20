@@ -51,7 +51,7 @@ To make this available for building new images:
 - Create cleaned_addressbase.csv and uprn-to-councils-csv
 - upload to `s3://pollingstations.private.data` - name space with addressbase release. eg: `s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_cleaned.csv`
 
-### Worker instance
+### Set up worker instance
 *worker instance*
 - From the AWS console launch an instance from the launch template in the account - there should only be one. Use the latest template version (i.e. 25 rather than 1)
 - Use something like an mx5.large. Make it different from the existing instance to make you're life easy when distinguishing them. 
