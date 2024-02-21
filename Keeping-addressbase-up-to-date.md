@@ -47,7 +47,7 @@ To make this available for building new images:
 ## Updating Addressbase in Production
 
 ### Preprocess
-- Download new Addressbase Plus
+- Download new Addressbase Plus - Get latest version from [OS Data Hub](https://osdatahub.os.uk/). This is only possible for DC staff.
 - Create cleaned_addressbase.csv and uprn-to-councils-csv
 - upload to `s3://pollingstations.private.data` - name space with addressbase release. eg: `s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_cleaned.csv`
 
