@@ -142,6 +142,8 @@ psql "$CONNECTION" -c "CREATE INDEX uprntocouncil_lad_idx ON public.addressbase_
     # should change user and cd to /var/www/polling_stations/code and activate venv
     sudo su polling_stations 
     ```
+- Enter console
+    ```shell
     # Run shell plus. Optionally pip install ipython beforehand.
     python manage.py shell_plus
     ```
