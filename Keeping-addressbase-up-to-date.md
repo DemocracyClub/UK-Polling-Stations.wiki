@@ -48,13 +48,14 @@ To make this available for building new images:
 
 ### Preprocess
 - Download new Addressbase Plus - Get latest version from [OS Data Hub](https://osdatahub.os.uk/). This is only possible for DC staff.
-- Create cleaned_addressbase.csv and uprn-to-councils-csv
+- Create `cleaned_addressbase.csv` and `uprn-to-councils.csv`
 - upload to `s3://pollingstations.private.data` - name space with addressbase release. eg: `s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_cleaned.csv`
 
 ### Set up worker instance
 *worker instance*
 - From the AWS console launch an instance from the launch template in the account - there should only be one. Use the latest template version (i.e. 25 rather than 1)
 - Use something like an mx5.large. Make it different from the existing instance to make you're life easy when distinguishing them. 
+- You don't need a key pair. Use instance connect/mssh.
 - This instance will be referred to as the 'worker instance'.
 
 ### Switch off replication
