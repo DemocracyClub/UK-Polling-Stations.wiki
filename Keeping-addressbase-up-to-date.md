@@ -74,8 +74,7 @@ To make this available for building new images:
 ### Copy CSV to DB
 *worker instance*
 - SSH into worker instance
-- Copy the CSVs to the working directory (probably `/home/ubuntu/`) eg:
-NB whatever the paths of the files is here, needs to match the paths in the `\copy` lines of the `copy-db` script below.
+- Copy the CSVs to the working directory (probably `/home/ubuntu/`) NB. whatever the paths of the files is here, needs to match the paths in the `\copy` lines of the `copy-db` script below.
     ```shell
     aws s3 cp s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_cleaned.csv addressbase_cleaned.csv
     aws s3 cp s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_uprn-to-councils.csv uprn-to-councils.csv
