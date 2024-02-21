@@ -76,8 +76,8 @@ To make this available for building new images:
 - SSH into worker instance
 - Copy the CSVs to the working directory (probably `/home/ubuntu/`) eg:
     ```shell
-    aws s3 cp s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_cleaned.csv .
-    aws s3 cp s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_uprn-to-councils.csv .
+    aws s3 cp s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_cleaned.csv addressbase_cleaned.csv
+    aws s3 cp s3://pollingstations.private.data/addressbase/AddressBasePlus_FULL_2023-12-15_uprn-to-councils.csv prn-to-councils.csv
     ```
 - create an executable file called copy-db:
     ```shell
@@ -107,8 +107,8 @@ psql "$CONNECTION" -c 'ALTER TABLE addressbase_uprntocouncil DROP CONSTRAINT IF 
 psql "$CONNECTION" -c "DROP INDEX IF EXISTS address_location_gist, address_postcode_idx, address_postcode_like_idx, address_uprn_like_idx;"
 psql "$CONNECTION" -c "DROP INDEX  IF EXISTS uprntocouncil_adv_v_station_idx, uprntocouncil_uprn_like_idx, uprntocouncil_lad_idx;"
 
-psql "$CONNECTION" -c "\copy addressbase_address (UPRN, address, postcode, location, addressbase_postal) FROM '/home/ubuntu/AddressBasePlus_FULL_2023-12-15_cleaned.csv' WITH (FORMAT CSV, DELIMITER ',', QUOTE '\"');"
-psql "$CONNECTION" -c "\copy addressbase_uprntocouncil (uprn,lad,polling_station_id,advance_voting_station_id) FROM '/home/ubuntu/AddressBasePlus_FULL_2023-12-15_uprn-to-councils.csv' WITH (FORMAT CSV, DELIMITER ',', null '\N');"
+psql "$CONNECTION" -c "\copy addressbase_address (UPRN, address, postcode, location, addressbase_postal) FROM '/home/ubuntu/addressbase_cleaned.csv' WITH (FORMAT CSV, DELIMITER ',', QUOTE '\"');"
+psql "$CONNECTION" -c "\copy addressbase_uprntocouncil (uprn,lad,polling_station_id,advance_voting_station_id) FROM '/home/ubuntu/uprn-to-councils.csv' WITH (FORMAT CSV, DELIMITER ',', null '\N');"
 
 psql "$CONNECTION" -c "ALTER TABLE addressbase_address ADD PRIMARY KEY (uprn);"
 psql "$CONNECTION" -c "ALTER TABLE addressbase_uprntocouncil ADD PRIMARY KEY (uprn);"
