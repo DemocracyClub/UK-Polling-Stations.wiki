@@ -139,9 +139,10 @@ psql "$CONNECTION" -c "CREATE INDEX uprntocouncil_lad_idx ON public.addressbase_
 - SSH into application instance
 - Become `polling_stations` and start python app shell
     ```shell
-    sudo su polling_stations
-    # should change user and cd to /var/www/polling_stations/code
-    source .venv/bin/activate 
+    # should change user and cd to /var/www/polling_stations/code and activate venv
+    sudo su polling_stations 
+    ```
+    # Run shell plus. Optionally pip install ipython beforehand.
     python manage.py shell_plus
     ```
 - Run the following code:
