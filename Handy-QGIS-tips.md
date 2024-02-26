@@ -10,15 +10,28 @@ click `control feature rendering order` checkbox, and then click the AZ-> button
 Make your lines and addresses the same colour, and spin your polling stations to spot when they're on top of each other.
 
 ```python
-from random import randrange
+import colorsys
+import random
 
+def generate_random_colour():
+    # Generate random hue, saturation, and lightness values
+    h = random.random()
+    s = random.uniform(0.3, 0.9)
+    l = random.uniform(0.2, 0.8)
+
+    # Convert HSL to RGB
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    # Scale RGB values to the [0, 255] range
+    r, g, b = int(r * 255), int(g * 255), int(b * 255)
+
+    return '%d, %d, %d' % (r, g, b)
 
 def set_address_symbol(colour):
     address_symbol_properties = {
         'name': 'circle',
         'outline_color': '0,0,0,0',
         'outline_style': 'no',
-        'size': '0.9',
+        'size': '1.05',
         'color': colour
     }
     address_symbol = QgsMarkerSymbol.createSimple(
@@ -39,13 +52,13 @@ def set_line_symbol(colour):
 
 def set_station_symbol(colour):
     x_symbol = QgsMarkerSymbol.createSimple({
-        'name': 'cross',
-        'angle': f'{randrange(0, 90)}', 
+        'name': 'cross_fill',
+        'angle': '45',#f'{randrange(0, 90)}', 
         'color': colour,
-        'outline_color': colour, 
+        'outline_color': 'black', 
         'outline_style': 'solid', 
-        'outline_width': '1',
-        'size': '10'
+        'outline_width': '0.4',
+        'size': '6'
     })
     return x_symbol
 
@@ -87,7 +100,7 @@ line_categories = []
 station_categories = []
     
 for station_id in station_ids:
-    colour = '%d, %d, %d' % (randrange(30, 256), randrange(30, 256), randrange(30, 256))
+    colour = generate_random_colour()
 
     address_symbol = set_address_symbol(colour)
     line_symbol = set_line_symbol(colour)
