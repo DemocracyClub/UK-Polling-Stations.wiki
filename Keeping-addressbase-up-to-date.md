@@ -34,12 +34,18 @@ Assuming no one has done the preprocessing the steps are described in the next s
 
 At a high level the steps to update addressbase are:
 
+* Note any upcoming (by-)elections: Re-importing addressbase will mean we have to re-run these import scripts
 * Download new Addressbase Plus 
 * Preprocess Addressbase to create `cleaned_addressbase.csv` and `uprn-to-councils.csv`
 * Upload preprocessed files to s3. 
 * Import on production RDS
+* Re-run the import scripts we noted at the start of the process
 
 In a bit more detail:
+
+### Note any upcoming by-elections
+
+If we're updating AddressBase when there is live data imported, note anything we already have imported. We're going to need to re-run these import scripts at the end of the process.
 
 ### Download new Addressbase Plus
   * Get latest version from [OS Data Hub](https://osdatahub.os.uk/). This is only possible for DC staff.
@@ -65,4 +71,6 @@ This step is to create `cleaned_addressbase.csv` and `uprn-to-councils.csv`
         --uprntocouncil-s3-uri='s3://pollingstations.private.data/addressbase/2024-08-06/uprn-to-council/AddressBasePlus_FULL_2024-08-06_uprn-to-councils.csv'
     ```
  
+### Re-run import scripts
 
+SSH in and re-run any import scripts we noted at the start of the process
