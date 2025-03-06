@@ -61,7 +61,7 @@ This step is to create `cleaned_addressbase.csv` and `uprn-to-councils.csv`
 ### Upload preprocessed files to s3. 
   * Follow the existing naming convention: `s3://bucket/addressbase/yyyy-mm-dd/<addressbase_cleaned|uprn-to-council>/<release_name>_<addressbase_cleaned|uprn-to-council>.csv`
   * eg: `s3://pollingstations.private.data/addressbase/2024-08-06/addressbase_cleaned/AddressBasePlus_FULL_2024-08-06_addressbase_cleaned.csv` and `s3://pollingstations.private.data/addressbase/2024-08-06/uprn-to-council/AddressBasePlus_FULL_2024-08-06_uprn-to-councils.csv`
-  * The dates are the release dates - i.e. what's in the file name of the release you downloaded from OS Datahub.
+  * The dates are what's in the file name of the version you downloaded from OS Datahub. This is maybe different from the 'created-on' date, or the date the data was published.
 
 ### Import on production RDS
   * Don't forget the `--database principal` flag.
