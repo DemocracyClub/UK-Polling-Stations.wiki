@@ -74,12 +74,14 @@ We need to do the full creation and import (to local db) here and then dump the 
   * Run `python manage.py create_uprn_council_lookup` to create `uprn-to-councils.csv`.
   * Run `python manage.py import_uprn_council_lookup uprn-to-councils.csv`
   * Dump the UprnToCouncil model to a csv ready for importing. (`psql -d polling_stations -c "COPY addressbase_uprntocouncil TO stdout WITH (FORMAT CSV, DELIMITER ',', NULL '\\N')" >> uprn-to-councils.csv`)
+  * Make sure the the two files have the same number of rows
+  * Check these work with the `update_addressbase` command.
 
 ### Upload preprocessed files to s3. 
   * Follow the existing naming convention: `s3://bucket/addressbase/yyyy-mm-dd/<addressbase_cleaned|uprn-to-council>/<release_name>_<addressbase_cleaned|uprn-to-council>.csv`
   * eg: `s3://pollingstations.private.data/addressbase/2024-08-06/addressbase_cleaned/AddressBasePlus_FULL_2024-08-06_addressbase_cleaned.csv` and `s3://pollingstations.private.data/addressbase/2024-08-06/uprn-to-council/AddressBasePlus_FULL_2024-08-06_uprn-to-councils.csv`
   * The dates are what's in the file name of the version you downloaded from OS Datahub. This is maybe different from the 'created-on' date, or the date the data was published.
-  * Check these work with the `update_addressbase` command.
+
 
 ### Import on production RDS
   * Don't forget the `--database principal` flag.
