@@ -26,7 +26,14 @@ This assumes you've completed the setup described in the readme. i.e. set up a v
 ## Updating Addressbase in Production
 
 If someone has preprocessed the data to create the `addressbase_cleaned.csv` and `uprn-to-councils.csv` files then this process is the same as for local updates. 
-However, you will need to specify the RDS db as target with `--database principal`. 
+However, you will need to specify the RDS db as target with `--database principal`. ie:
+```shell
+     ./manage.py update_addressbase \
+        --database principal \
+        --addressbase-path /path/to/addressbase_cleaned.csv \
+        --uprntocouncil-path /path/to/uprn-to-councils.csv
+```
+
 
 Assuming no one has done the preprocessing the steps are described in the next section.
 
@@ -53,8 +60,13 @@ If we're updating AddressBase when there is live data imported, note anything we
 
 ### Preprocess 
 This step is to create `cleaned_addressbase.csv` and `uprn-to-councils.csv`
-  * This should be done locally or on a worker instance that isn't serving traffic or replicating from RDS. 
+This should be done locally or on a worker instance that isn't serving traffic or replicating from RDS. 
+
+**Create addressbase_cleaned.csv**
   * Run `python manage.py clean_addressbase_plus folder/with/addressbase/csvs/` to create `addressbase_cleaned.csv`.
+
+**Create uprn-to-councils.csv**
+We need to do the full creation and import (to local db) here and then dump the table out, this is to catch points that aren't caught in the spatial join of the `create_up
   * Run `python manage.py create_uprn_council_lookup` to create `uprn-to-councils.csv`.
   * Check these work with the `update_addressbase` command.
 
