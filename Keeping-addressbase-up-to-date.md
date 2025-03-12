@@ -66,14 +66,20 @@ This should be done locally or on a worker instance that isn't serving traffic o
   * Run `python manage.py clean_addressbase_plus folder/with/addressbase/csvs/` to create `addressbase_cleaned.csv`.
 
 **Create uprn-to-councils.csv**
-We need to do the full creation and import (to local db) here and then dump the table out, this is to catch points that aren't caught in the spatial join of the `create_up
+We need to do the full creation and import (to local db) here and then dump the table out, this is to catch points that aren't caught in the spatial join of the `create_uprn_council_lookup.py` command. This has to be done on a local database. i.e. Not RDS.
+  
+  * Ensure Council and CouncilGeography tables are up to date.
+  * Truncate the `addressbase_uprntocouncil` table. (`UprnToCouncil.objects.all().delete()`)
+  * Import the new cleaned addresses. (`./manage.py import_cleaned_addresses --data-path /path/to/folder/containing/clean_addresses/`)
   * Run `python manage.py create_uprn_council_lookup` to create `uprn-to-councils.csv`.
-  * Check these work with the `update_addressbase` command.
+  * Run `python manage.py import_uprn_council_lookup uprn-to-councils.csv`
+  * Dump the UprnToCouncil model to a csv ready for importing. (`psql -d polling_stations -c "COPY addressbase_uprntocouncil TO stdout WITH (FORMAT CSV, DELIMITER ',', NULL '\\N')" >> uprn-to-councils.csv`)
 
 ### Upload preprocessed files to s3. 
   * Follow the existing naming convention: `s3://bucket/addressbase/yyyy-mm-dd/<addressbase_cleaned|uprn-to-council>/<release_name>_<addressbase_cleaned|uprn-to-council>.csv`
   * eg: `s3://pollingstations.private.data/addressbase/2024-08-06/addressbase_cleaned/AddressBasePlus_FULL_2024-08-06_addressbase_cleaned.csv` and `s3://pollingstations.private.data/addressbase/2024-08-06/uprn-to-council/AddressBasePlus_FULL_2024-08-06_uprn-to-councils.csv`
   * The dates are what's in the file name of the version you downloaded from OS Datahub. This is maybe different from the 'created-on' date, or the date the data was published.
+  * Check these work with the `update_addressbase` command.
 
 ### Import on production RDS
   * Don't forget the `--database principal` flag.
