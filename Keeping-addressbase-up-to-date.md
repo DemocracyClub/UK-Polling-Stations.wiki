@@ -62,10 +62,10 @@ If we're updating AddressBase when there is live data imported, note anything we
 This step is to create `cleaned_addressbase.csv` and `uprn-to-councils.csv`
 This should be done locally or on a worker instance that isn't serving traffic or replicating from RDS. 
 
-**Create addressbase_cleaned.csv**
+#### Create addressbase_cleaned.csv
   * Run `python manage.py clean_addressbase_plus folder/with/addressbase/csvs/` to create `addressbase_cleaned.csv`.
 
-**Create uprn-to-councils.csv**
+#### Create uprn-to-councils.csv
 We need to do the full creation and import (to local db) here and then dump the table out, this is to catch points that aren't caught in the spatial join of the `create_uprn_council_lookup.py` command. This has to be done on a local database. i.e. Not RDS.
   
   * Ensure Council and CouncilGeography tables are up to date.
