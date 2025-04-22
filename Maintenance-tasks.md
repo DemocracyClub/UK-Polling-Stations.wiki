@@ -5,7 +5,7 @@
     * Do any of them require follow-up?
     * Add this back in https://github.com/DemocracyClub/polling_deploy/commit/58eac0ae80a3bd5ffd8c337ef452470fea1784ea
 * Import latest AddressBase/ONSPD releases
-* Rebuild lookup table when local authority boudnaries change 
+* Rebuild lookup table when local authority boundaries change 
 * Ensure election regex is correct: https://github.com/DemocracyClub/polling_deploy/blob/c86e880d99f68b2836744c8ebd4d34b985543cd2/packer-vars.json#L4
 * Set `NEXT_CHARISMATIC_ELECTION_DATE` https://github.com/DemocracyClub/polling_deploy/blob/cc5fe609209121fc71cf972f2c7cb5975983de24/webapp_settings/production.py#L66
 
