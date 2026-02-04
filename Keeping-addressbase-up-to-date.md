@@ -60,7 +60,12 @@ If we're updating AddressBase when there is live data imported, note anything we
 
 ### Preprocess 
 This step is to create `cleaned_addressbase.csv` and `uprn-to-councils.csv`
-This should be done locally or on a worker instance that isn't serving traffic or replicating from RDS. 
+This should be done locally or on a worker instance that isn't serving traffic or replicating from RDS.
+If you do it locally and want to upload then you can get decent compression (~3.2G -> ~550M) with:
+```shell
+XZ_OPT=-9 tar caf addressbase_cleaned.csv.xz addressbase_cleaned.csv
+```
+This can then be uploaded and unzipped on an ec2 instance. Just make sure to upload the unzipped version, and delete the zipped version. 
 
 #### Create addressbase_cleaned.csv
   * Run `python manage.py clean_addressbase_plus folder/with/addressbase/csvs/` to create `addressbase_cleaned.csv`.
