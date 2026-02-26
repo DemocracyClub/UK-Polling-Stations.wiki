@@ -9,6 +9,7 @@
   * [Handy SQL Statements](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Handy-SQL-statements)
   * [Handy shell commands](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Handy-shell-commands)
   * [Handy Python snippets](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Handy-Python-snippets)
+  * [Handy QGIS tips](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Handy-QGIS-tips)
   * [Issues and strategies for loading data](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Issues-and-strategies-for-loading-data)
   * [Parliamentary Elections](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Parliamentary-elections)
   * [Convert MapInfo to SHP](https://github.com/DemocracyClub/UK-Polling-Stations/wiki/Convert-MapInfo-to-SHP)
